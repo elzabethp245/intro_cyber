@@ -20,19 +20,19 @@ fi
 
 if [[ "$ARCHIVE" == *.gz ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING GZIP
-
+gunzip $FILE
 elif [[ "$ARCHIVE" == *.xz ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING XZ
-
+xz -d $FILE
 elif [[ "$ARCHIVE" == *.bz2 ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING BZIP2
-
+bzip2 -d $FILE
 elif [[ "$ARCHIVE" == *.zip ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING ZIP
-
+unzip $FILE
 elif [[ "$ARCHIVE" == *.tar ]]; then
     # TODO: EXTRACT $ARCHIVE USING TAR WITH DECOMPRESSION
-
+tar $FILE
 else
     echo "ERROR: invalid archive format: $ARCHIVE"
     exit 1

@@ -23,22 +23,27 @@ if [[ "$COMPRESSION" == GZIP ]]; then
     # TODO: COMPRESS $FILE USING GZIP
 gzip $FILE 
 #compress.sh can compress using gzip
+echo successfully compressed $FILE
 elif [[ "$COMPRESSION" == XZ ]]; then
     # TODO: COMPRESS $FILE USING XZ
 xz $FILE
 #compress.sh can compress using xz
+echo successfully compressed $FILE
 elif [[ "$COMPRESSION" == BZIP2 ]]; then
     # TODO: COMPRESS $FILE USING BZIP2
 bzip2 $FILE
 #compress.sh can compress using bzip2
+echo successfully compressed $FILE
 elif [[ "$COMPRESSION" == ZIP ]]; then
     # TODO: COMPRESS $FILE to $ZIP USING ZIP
 zip -rq $ZIP $FILE
 #compress.sh can compress using zip
+echo successfully compressed $FILE to $ZIP
 elif [[ "$COMPRESSION" == TAR ]]; then
     # TODO: COMPRESS $FILE to $ARCHIVE USING TAR
  tar -czvf $ARCHIVE $FILE
  #compress.sh can compress using tar
+ echo successfully compressed $ARCHIVE
 else
     echo "ERROR: invalid compression format: $COMPRESSION"
     exit 1

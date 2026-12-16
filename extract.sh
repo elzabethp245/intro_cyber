@@ -21,18 +21,23 @@ fi
 if [[ "$ARCHIVE" == *.gz ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING GZIP
 gunzip $FILE
+#extract.sh can extract using gzip
 elif [[ "$ARCHIVE" == *.xz ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING XZ
-xz -d $FILE
+unxz $ARCHIVE
+#extract.sh can extract using xz
 elif [[ "$ARCHIVE" == *.bz2 ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING BZIP2
-bzip2 -d $FILE
+bunzip2 $ARCHIVE
+#extract.sh can extract using bzip2
 elif [[ "$ARCHIVE" == *.zip ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING ZIP
 unzip $FILE
+#extract.sh can extract using zip
 elif [[ "$ARCHIVE" == *.tar ]]; then
     # TODO: EXTRACT $ARCHIVE USING TAR WITH DECOMPRESSION
-tar $FILE
+tar -xzvf $ARCHIVE
+#extract.sh can extract using tar
 else
     echo "ERROR: invalid archive format: $ARCHIVE"
     exit 1
